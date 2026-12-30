@@ -11,7 +11,7 @@ Ethics, fundamentally speaking, is a field of study which concerns value, duty, 
 You may have sometimes heard  the term “meta” used and attached it to a field of study, such as “metaphysics”, “metaethics”, “metabiology”, and even “metaphilosophy”. The prefix “\gls{meta-}” changes the level of questioning in the field. Physics is trying to answer certain questions, metaphysics is trying to answer questions about the questions in physics. If it helps, the prefix “meta-” means “asking questions about the questions in”, and then every additional “meta-” moves the level up a peg. The `lowest' level of abstraction for a field is its applied version. So, you have physics and then you have applied physics, mathematics and applied mathematics. The next level up concerns abstractions from the findings in the applied field. This is either called `theoretical' or (in the case of Ethics) `normative'. And, finally, the most abstract level which most people need to be concerned about is `meta-'. So, using this way of understanding, I can make the following chart: 
 
 \begin{center}
-\begin{tikzpicture}[modal]
+\begin{tikzpicture}[modal, alt={Diagram of the levels of ethics, from top to bottom. Meta-Ethics asks: What is ethics? It leads to Normative Ethics, which asks: What makes actions right or wrong? That leads to Applied Ethics, which asks: What about these real-world cases?}]
 		\node[world] (w1) [label=right:What is Ethics?] {Meta-Ethics};
 		\node[world] (w2) [label=right:What Makes Actions Right or Wrong?, below=of w1]{Normative Ethics};
 		\node[world] (w3) [label=right:What About These Real-World Cases?, below=of w2]{Applied Ethics};
@@ -30,7 +30,7 @@ You may have sometimes heard  the term “meta” used and attached it to a fiel
 Relativism and Objectivism are stances in the meta-level of Ethics. But there are two others, Nihilism and Skepticism, which are on the same level. One can think of the stances in Ethics as falling on a family tree. The stances are related to each other according to how they answer certain questions. For simplicity's sake, I have arranged these according to yes-no questions, but it is possible to get similar relations by going with degrees. The first question is `are there moral facts?', that is `are moral statements either true or false?'. Both Relativism and Objectivism answer the first question in the same way, they say `yes' so they are called `realist' stances. Nihilism says `no' and Skepticism answers it by saying `I don't know'. The Objectivist and the Relativist differ in that the objectivist claims that the morality of something doesn't change according to the culture or the person. Opinions about what is right or wrong may change, but the Objectivist says that what is actually moral/immoral is constant. People were just wrong about what was OK to do. The Relativist says that morality is determined by the culture/person, so when perspectives change, morality itself changes (this will be a problem for the theory later). 
 
 \begin{center}
-\begin{tikzpicture}[modal]
+\begin{tikzpicture}[modal, alt={Decision tree starting from the question: Are there moral facts? No leads to Moral Nihilism. No clue leads to Moral Skepticism. Yes leads to Moral Realism, which asks: Do they change? No leads to Moral Objectivism. Yes leads to Moral Relativism.}]
 		\node[world] (w1) [label=right:] {\tiny{Are There Moral Facts?}};
 		\node[world] (w2) [below left=of w1]{Yes};
 		\node[world] (w3) [below=of w1]{No};
@@ -109,7 +109,7 @@ The fourth and final classification of relativism is similar to the previous. Th
 
 
 \begin{center}
-\begin{tikzpicture}[modal]
+\begin{tikzpicture}[modal, alt={Diagram of the types of relativism. Relativism, that at least some truths are relative, divides into Global, that all truths are relative, and Limited, that some truths are relative. Global and Limited each divide into Cultural, relative to your culture, and Individual, relative to you.}]
 		\node[world] (w1) [label=left:\tiny{At least some truths are relative}] {\tiny{Relativism}};
 		\node[world] (w2) [label= above: \tiny{All truths are relative}, above=of w1]{\tiny{Global}};
 		\node[world] (w3) [label=below: \tiny{Some truths are relative}, below=1cm of w1]{\tiny{Limited}};

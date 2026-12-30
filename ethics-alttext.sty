@@ -1,0 +1,95 @@
+% ethics-alttext.sty
+%
+% Descriptions of the pictures, read aloud by screen readers.
+% One line per picture:  \describeimage{file name}{description}
+% A new picture used in \thoughtex needs a line here; without one, LaTeX
+% gives a warning and a screen reader only hears "Illustration".
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ethics-alttext}[2026/12/29 Picture descriptions]
+
+\newcommand{\describeimage}[2]{\expandafter\def\csname ethics@alt@#1\endcsname{#2}}
+\newcommand{\imagedescription}[1]{%
+  \ifcsname ethics@alt@#1\endcsname
+    \csname ethics@alt@#1\endcsname
+  \else
+    Illustration%
+  \fi}
+\newcommand{\checkimagedescription}[1]{%
+  \ifcsname ethics@alt@#1\endcsname\else
+    \PackageWarning{ethics-alttext}{No description for the picture #1}%
+  \fi}
+
+\describeimage{thedip.jpg}{A person in a fur parka kneels on the ice beside a hole, holding a baby.}
+\describeimage{Spinach.jpg}{Cartoon of a boy scowling with his arms crossed at a plate of spinach while his family looks on.}
+\describeimage{pineapplepizzaflatearth.jpg}{A pizza with pineapple pieces arranged like a map of the world.}
+\describeimage{wellsfraudo.jpg}{A bank manager at a desk holds up a sheet of paper that says FRAUD.}
+\describeimage{cheating.jpg}{Cartoon of a worried student holding an answer sheet in class while a teacher stands behind her.}
+\describeimage{lyingtopolice.jpg}{A police officer shines a flashlight on two people sitting in a car at night.}
+\describeimage{panama.jpg}{A grinning man in a hat hides under a cover, typing, surrounded by piles of cash.}
+\describeimage{arrowtotheknee.jpg}{Two patients with bandaged and wounded legs lie side by side in a hospital room.}
+\describeimage{trolleyproblem.jpg}{Drawing of a trolley nearing a fork in the track. One person is tied to one branch, five people are tied to the other, and someone stands at the switch.}
+\describeimage{origamifrog.jpg}{A green origami frog on a lily pad, sticking out its tongue.}
+\describeimage{Porky.jpg}{A smiling cartoon pig dressed as a farmer holds a pitchfork in front of a barn marked Porky's Farm.}
+\describeimage{UtilityMonster.jpg}{A green monster smashes water pipes in a flooded basement.}
+\describeimage{OrganHarvest.jpg}{Cartoon of a doctor taking the blood pressure of a healthy-looking patient.}
+\describeimage{disneyland.jpg}{A smiling family of four takes a selfie in front of a Disney castle.}
+\describeimage{SmithTower.jpg}{A lit skyscraper at night with the name SMITH glowing on top.}
+\describeimage{KantsAxe.jpg}{A hooded figure holding an axe stands at a red front door.}
+\describeimage{changingtire.jpg}{A man sits at the roadside beside his car, working on a tire.}
+\describeimage{goodbadcop.jpg}{A police officer holds a fan of hundred-dollar bills.}
+\describeimage{wineglass.jpg}{A crowd raises its hands toward an ornate wine glass held up in golden light.}
+\describeimage{basketballteacher.jpg}{Cartoon of a teacher in a semi-pro basketball jacket, holding a basketball in a classroom.}
+\describeimage{pianowire.jpg}{A forest path with wires strung between the trees.}
+\describeimage{violinist.jpg}{Two people lie asleep side by side, connected by blood tubes.}
+\describeimage{europetrip.jpg}{A worried pregnant woman stands among packed boxes and a suitcase.}
+\describeimage{violinistcult.jpg}{A violinist in a hospital gown plays, glowing like a saint, while doctors pray behind him.}
+
+% Diagrams drawn with tikz get their description where they are drawn:
+%   \begin{tikzpicture}[alt={description}]
+% The first row of every table is announced as its header row.
+\AtBeginDocument{%
+  \ifdefined\tagpdfsetup \tagpdfsetup{table/header-rows={1}}\fi
+  \pgfkeysifdefined{/tikz/tagging-setup/alt/.@cmd}{}{\tikzset{alt/.code={}}}}
+
+% ---- Keep decoration and text apart for screen readers -------------------
+% Only used when the PDF is tagged.
+\RequirePackage{etoolbox}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ethics_artifact_begin:
+  { \cs_if_exist:NT \tag_if_active:T { \tag_if_active:T { \tag_mc_end_push: \tag_mc_begin:n {artifact} } } }
+\cs_new_protected:Npn \ethics_artifact_end:
+  { \cs_if_exist:NT \tag_if_active:T { \tag_if_active:T { \tag_mc_end: \tag_mc_begin_pop:n {} } } }
+% Ruled lines (footnotes, contents, tables) are decoration
+\cs_new_protected:Npn \ethicsdecoration #1
+  { \ethics_artifact_begin: #1 \ethics_artifact_end: }
+% The frame of a coloured box is decoration, but the text in it is not
+\cs_new_protected:Npn \ethicsboxtext #1
+  {
+    \cs_if_exist:NTF \tag_resume:n
+      {
+        \tag_resume:n {\pgfpicture}
+        \tag_if_active:TF
+          { \tag_mc_end: \box #1 \tag_mc_begin:n {artifact} }
+          { \box #1 }
+        \tag_suspend:n {\pgfpicture}
+      }
+      { \box #1 }
+  }
+\ExplSyntaxOff
+\AtBeginDocument{%
+  \ifdefined\tagpdfsetup
+    \patchcmd\tcb@tdraw@upper@core{\box\tcb@upperbox}{\ethicsboxtext\tcb@upperbox}{}%
+      {\PackageWarning{ethics-alttext}{Could not adapt the coloured boxes}}%
+    \let\tcb@tdraw@upper\tcb@tdraw@upper@core
+    \let\ethics@footnoterule\footnoterule
+    \renewcommand\footnoterule{\ethicsdecoration{\ethics@footnoterule}}%
+    \let\ethics@hrulefill\hrulefill
+    \renewcommand\hrulefill{\leavevmode\ethicsdecoration{\ethics@hrulefill}}%
+    \let\ethics@vline\vline
+    \renewcommand\vline{\ethicsdecoration{\ethics@vline}}%
+    \renewcommand\hline{\noalign{\ifnum0=`}\fi
+      \ethicsdecoration{\hrule\@height\arrayrulewidth}\futurelet\reserved@a\@xhline}%
+  \fi}
+
+\endinput
