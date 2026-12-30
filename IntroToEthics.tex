@@ -1,7 +1,8 @@
 % Makes the PDF accessible: document language and tags for screen readers.
 % Must be the first command. For quicker draft builds, write tagging=off.
 \DocumentMetadata{lang=en-US, pdfversion=1.7, pdfstandard=ua-1, pdfstandard=a-3a, tagging=on}
-\pdfspacefont{dummy-space} % spaces that pass the accessibility check
+% Spaces that pass the accessibility check (pdfLaTeX only; LuaLaTeX does this itself)
+\ifdefined\pdfspacefont \pdfspacefont{dummy-space}\fi
 \documentclass[openany,oneside]{book}
 \usepackage{ethics-layout} % font sizes, margins, headings and headers; must come before hyperref
 \usepackage{hyperref}
@@ -31,7 +32,8 @@
 \usepackage{pagecolor}
 %\usepackage[tagged]{accessibility}
 %\definecolor{philgreen}{RGB}{0,143,17}
-\DeclareUnicodeCharacter{FE01}{}
+% Ignore a stray invisible character (first way: pdfLaTeX; second: LuaLaTeX)
+\ifdefined\DeclareUnicodeCharacter \DeclareUnicodeCharacter{FE01}{}\else \catcode"FE01=9 \fi
 %\DeclareUnicodeCharacter{ ''}{ ``}
 \usepackage{afterpage}
 \usepackage{pdflscape}

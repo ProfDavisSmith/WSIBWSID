@@ -18,8 +18,14 @@ stayed the same, except for descriptions added to the three diagrams in
 
 1. Work on a copy of the book's folder.
 2. Build the memoir version once and keep the PDF. You will compare against it.
-3. Update your LaTeX: in MiKTeX Console, choose Updates. The accessibility
-   features are new, and older versions do not have them.
+3. Update LaTeX **and all its packages**. This book was tested with LaTeX dated
+   2026-11-01 (MiKTeX 26.5), so use that or newer. The date is near the top of the
+   `.log` file, on the line starting `LaTeX2e`.
+   In MiKTeX, open MiKTeX Console and choose Updates. In TeX Live or MacTeX, run
+   `tlmgr update --all`; an older year's edition must be replaced with the current
+   one.
+4. Use either LuaLaTeX or pdfLaTeX. This book was tested with both. LuaLaTeX gives
+   fewer errors. Page numbers can differ by a page or two between them.
 
 ## Step 1: The main file
 
@@ -123,8 +129,9 @@ and its `\addcontentsline`:
 
 1. Delete the old `.aux`, `.toc`, `.bbl`, `.glsdefs` and `.gls` files. Old memoir
    ones can cause errors during the first build.
-2. Run, in this order: pdfLaTeX, Biber, pdfLaTeX, MakeGlossaries (or MakeIndex,
-   as you do now), pdfLaTeX, pdfLaTeX.
+2. Run, in this order: LuaLaTeX, Biber, LuaLaTeX, MakeGlossaries (or MakeIndex,
+   as you do now), LuaLaTeX, LuaLaTeX. For pdfLaTeX, use it in place of LuaLaTeX
+   each time. If you switch from one to the other, delete the old files again.
 
 ## Step 6: Turn on accessibility
 
@@ -133,8 +140,10 @@ Put this at the very top of the main file, before `\documentclass`:
 ```latex
 \DocumentMetadata{lang=en-US, pdfversion=1.7,
   pdfstandard=ua-1, pdfstandard=a-3a, tagging=on}
-\pdfspacefont{dummy-space}
+\ifdefined\pdfspacefont \pdfspacefont{dummy-space}\fi
 ```
+
+The last line is only needed by pdfLaTeX. LuaLaTeX skips it.
 
 LaTeX then adds the tags that screen readers use: headings, paragraphs, lists,
 links, tables, footnotes and the table of contents. `memoir` does not work well
@@ -142,7 +151,12 @@ with this: the memoir version of this book gave 141 footnote errors.
 
 Tagging makes each run take up to a minute. While you are writing, change
 `tagging=on` to `tagging=off`. **Change it back for the final PDF**, and run
-pdfLaTeX three times.
+LuaLaTeX (or pdfLaTeX) three times.
+
+**Fonts in LuaLaTeX.** Do not load `\usepackage[T1]{fontenc}` when you use
+LuaLaTeX. It makes curly quotes, apostrophes and dashes disappear from the PDF
+without an error. `ethics-layout.sty` already loads the right fonts for each
+program. To check, search the `.log` file for `Missing character`.
 
 Set the title and author that screen readers announce, in `\hypersetup` in
 `ethics-style.sty`. This book still had the title of *forall x* there.
@@ -208,6 +222,10 @@ level, not its size.
 - If you see `Undefined control sequence`, the command it names is probably from
   memoir. Look it up in the memoir manual, which often names the package it came
   from.
+- If the command it names is `\pdf_pagesize_gset:nn`, part of LaTeX is probably
+  older than the rest. Update everything, delete the `.aux` and `.toc` files, and
+  build again. In MiKTeX, if it offers both user and administrator mode, update in
+  both, then choose Tasks > Refresh file name database.
 
 ## Step 11: Test the accessibility with veraPDF
 
@@ -241,11 +259,12 @@ your computer, and the PDF is not uploaded anywhere.
 | Tagged content is present inside content marked as Artifact | Text inside a drawing or box. Check that `ethics-alttext.sty` is loaded. |
 | Glyph width is not consistent | Check that the `\pdfspacefont` line is there (Step 6). |
 | An embedded file does not comply | Use `a-3a`, not `a-2a` (Step 6). |
-| Hundreds of errors at once | Run pdfLaTeX again. The tags were not up to date. |
+| Hundreds of errors at once | Run LuaLaTeX (or pdfLaTeX) again. The tags were not up to date. |
 
 **Result for this book.** The PDF passes PDF/A-3a. For PDF/UA-1, one problem is
-left: the skipped heading in `mod8.tex` (Step 8). With that heading changed to
-`\section`, a test copy of the whole book passed both.
+left: the skipped heading in `mod8.tex` (Step 8). The result is the same with
+LuaLaTeX and pdfLaTeX. With that heading changed to
+`\section`, a test copy built with pdfLaTeX passed both.
 
 **What it cannot test.** A program cannot tell whether a picture description is
 right, or whether the book makes sense when read aloud. Read the descriptions

@@ -19,8 +19,22 @@
 
 % Latin Modern: looks like LaTeX's standard font, and its text can be read
 % correctly by screen readers
-\RequirePackage[T1]{fontenc}
-\RequirePackage{lmodern}
+% (LuaLaTeX uses Latin Modern already; loading T1 there would drop curly quotes
+% and dashes from the text)
+\RequirePackage{iftex}
+\iftutex
+  % Helvetica look-alike for the running headers
+  \DeclareFontFamily{TU}{phv}{}
+  \DeclareFontShape{TU}{phv}{m}{n}{<->"[texgyreheros-regular.otf]:+tlig;"}{}
+  \DeclareFontShape{TU}{phv}{b}{n}{<->"[texgyreheros-bold.otf]:+tlig;"}{}
+  \DeclareFontShape{TU}{phv}{m}{it}{<->"[texgyreheros-italic.otf]:+tlig;"}{}
+  \DeclareFontShape{TU}{phv}{b}{it}{<->"[texgyreheros-bolditalic.otf]:+tlig;"}{}
+  \DeclareFontShape{TU}{phv}{bx}{n}{<->ssub*phv/b/n}{}
+  \DeclareFontShape{TU}{phv}{bx}{it}{<->ssub*phv/b/it}{}
+\else
+  \RequirePackage[T1]{fontenc}
+  \RequirePackage{lmodern}
+\fi
 
 %    ****************************************
 %    *              FONT SIZES              *
