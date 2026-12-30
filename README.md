@@ -8,21 +8,23 @@ The topics covered are, in order: <img style="background-image;width:425px;heigh
 1. Moral Relativism
 2. Moral Objectivism
 3. Divine Command Theory and Natural Law Theory
-4. Egoism and Hedonism
-5. Consequentialism
+4. Gender Affirming Care
+5. Egoism and Hedonism
+6. Consequentialism
 - [ ] Utilitarianism
 - [ ] Mohism
-6. Kantianism
+7. Kantianism
 - [ ] The Humanity Principle
 - [ ] The Universalizability Prinicple
-7. Virtue Ethics
+8. Virtue Ethics
 - [ ] Nahuatl Virtue Ethics
 - [ ] Virtue Consequentialism
-8. The Abortion Debate
 9. Feminist Ethics
 - [ ] Ethics of Care
 - [ ] Feminist Consequentialism
 10. Environmental and Intergenerational Ethics
+11. Moral Anti-Realism
+12. The Abortion Debate (included as an option)
 
 It provides some primary sources included in the text as well:
 
@@ -49,19 +51,11 @@ Outside of his OER textbooks, his current projects relate to the plausibility of
 You can download PDFs of the **most current version under development** here:
 
 - [`IntroToEthics.pdf`](https://github.com/ProfDavisSmith/WSIBWSID/blob/main/IntroToEthics.pdf)
-  This is the default, basic version of the 2024 edition.
+  This is the default, basic version of the Winter 2026 edition. Thanks to converting to the book class, the textbook is accessible by default. 
   - ['IntroToEthicsaccess2.pdf'](https://github.com/ProfDavisSmith/WSIBWSID/blob/main/IntroToEthicsaccess2.pdf)
    This is the accessible version for e-readers of the 2024 edition.
   - ['IntroToEthicsaccess.pdf'](https://github.com/ProfDavisSmith/WSIBWSID/blob/main/IntroToEthicsaccess.pdf)
    This is the accessible version for e-readers of the 2022 edition.
-
-## Planned Future Modifications/Additions
-
-- [X] Add On The Moral Status of Bloodbending by Davis Smith.
-- [X] More glossary entries and definitions will be added.
-- [ ] Improve the content for Mohism. 
-- [ ] Improve the content for Nahuatl Virtue Ethics.
-- [X] Make an accessible version for e-readers.
 
 ## Copyright Information
 This work is licensed under a [Creative Commons Attribution 4.0 license](https://creativecommons.org/licenses/by/4.0/). You are free to copy and redistribute the material in any medium or format, and remix, transform, and build
