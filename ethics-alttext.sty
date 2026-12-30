@@ -1,0 +1,56 @@
+% ethics-alttext.sty
+%
+% Makes tables, ruled lines and coloured boxes readable for screen readers.
+% (Picture descriptions are given with each picture: see \thoughtex in ethics.sty.)
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{ethics-alttext}[2026/12/30 Accessibility helpers]
+
+% Diagrams drawn with tikz get their description where they are drawn:
+%   \begin{tikzpicture}[alt={description}]
+% The first row of every table is announced as its header row.
+\AtBeginDocument{%
+  \ifdefined\tagpdfsetup \tagpdfsetup{table/header-rows={1}}\fi
+  \pgfkeysifdefined{/tikz/tagging-setup/alt/.@cmd}{}{\tikzset{alt/.code={}}}}
+
+% ---- Keep decoration and text apart for screen readers -------------------
+% Only used when the PDF is tagged.
+\RequirePackage{etoolbox}
+\ExplSyntaxOn
+\cs_new_protected:Npn \ethics_artifact_begin:
+  { \cs_if_exist:NT \tag_if_active:T { \tag_if_active:T { \tag_mc_end_push: \tag_mc_begin:n {artifact} } } }
+\cs_new_protected:Npn \ethics_artifact_end:
+  { \cs_if_exist:NT \tag_if_active:T { \tag_if_active:T { \tag_mc_end: \tag_mc_begin_pop:n {} } } }
+% Ruled lines (footnotes, contents, tables) are decoration
+\cs_new_protected:Npn \ethicsdecoration #1
+  { \ethics_artifact_begin: #1 \ethics_artifact_end: }
+% The frame of a coloured box is decoration, but the text in it is not
+\cs_new_protected:Npn \ethicsboxtext #1
+  {
+    \cs_if_exist:NTF \tag_resume:n
+      {
+        \tag_resume:n {\pgfpicture}
+        \tag_if_active:TF
+          { \tag_mc_end: \box #1 \tag_mc_begin:n {artifact} }
+          { \box #1 }
+        \tag_suspend:n {\pgfpicture}
+      }
+      { \box #1 }
+  }
+\ExplSyntaxOff
+\AtBeginDocument{%
+  \ifdefined\tagpdfsetup
+    \patchcmd\tcb@tdraw@upper@core{\box\tcb@upperbox}{\ethicsboxtext\tcb@upperbox}{}%
+      {\PackageWarning{ethics-alttext}{Could not adapt the coloured boxes}}%
+    \let\tcb@tdraw@upper\tcb@tdraw@upper@core
+    \let\ethics@footnoterule\footnoterule
+    \renewcommand\footnoterule{\ethicsdecoration{\ethics@footnoterule}}%
+    \let\ethics@hrulefill\hrulefill
+    \renewcommand\hrulefill{\leavevmode\ethicsdecoration{\ethics@hrulefill}}%
+    \let\ethics@vline\vline
+    \renewcommand\vline{\ethicsdecoration{\ethics@vline}}%
+    \renewcommand\hline{\noalign{\ifnum0=`}\fi
+      \ethicsdecoration{\hrule\@height\arrayrulewidth}\futurelet\reserved@a\@xhline}%
+  \fi}
+
+\endinput

@@ -4,25 +4,25 @@
 \pagestyle{leadbeater}
 \thispagestyle{plain}
 \currentpdfbookmark{Table of Contents}{name}
-\tableofcontents*
+\tableofcontents
 %\input{preface}
 \mainmatter
-\setsecnumdepth{part}
+\setcounter{secnumdepth}{-1} % number the parts (modules) only
 \input{mod1}
 \input{mod2}
 \input{mod3}
+\input{mod81}
 \input{mod4}
 \input{mod5}
 \input{mod6}
 \input{mod7}
-\input{mod8}
 \input{mod9}
 \input{mod10}
 \input{mod11}
+\input{mod8}
 %\input{modeleven}
 \appendix
-\part*{Appendices}
-\addcontentsline{toc}{part}{Appendices}
+\unnumberedpart{Appendices}
 \addtocontents{toc}{\protect\mbox{}\protect\hrulefill\par}
 \newpage
 %\input{commonbiases}
@@ -31,4 +31,4 @@
 \newpage
 \label{ch.biblio}
 \printbibliography
-\addcontentsline{toc}{chapter}{Bibliography}
+% (the contents entry for the bibliography is made in \defbibheading in IntroToEthics.tex)

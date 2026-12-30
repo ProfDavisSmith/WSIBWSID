@@ -1,58 +1,43 @@
-\documentclass[openany,oneside,17pt]{memoir}
-\setstocksize{11in}{8.5in}
-\settrimmedsize{\stockheight}{\stockwidth}{*}
-\settrims{0pt}{0pt}
-\settypeblocksize{*}{440pt}{1.62}
-\setlrmargins{*}{3cm}{1}
-\setulmargins{0.6in}{*}{*}
-\setheaderspaces{*}{*}{3}
-\checkandfixthelayout
-\RequirePackage[a-1b]{pdfx}
+% Makes the PDF accessible: document language and tags for screen readers.
+% Must be the first command. For quicker draft builds, write tagging=off.
+\DocumentMetadata{lang=en-US, pdfversion=1.7, pdfstandard=ua-1, pdfstandard=a-3a, tagging=on}
+% Spaces that pass the accessibility check (pdfLaTeX only; LuaLaTeX does this itself)
+\ifdefined\pdfspacefont \pdfspacefont{dummy-space}\fi
+\documentclass[openany,oneside]{book}
+\usepackage{ethics-layout} % font sizes, margins, headings and headers; must come before hyperref
+\usepackage{hyperref}
+\usepackage{xcolor}
+\definecolor{philgreen}{RGB}{11,56,111}
+\definecolor{lyallpink}{RGB}{222,31,149}
+\colorlet{leadbeater}{philgreen}
+\colorlet{dkleadbeater}{philgreen!80!black}
+\colorlet{ltleadbeater}{philgreen!50}
+\colorlet{vltleadbeater}{philgreen!3}
 
 \usepackage{ethics}
 \usepackage{ethics-style}
-\usepackage{marginnote}
-\usepackage{chronology}
 \usepackage[american]{babel}
 \usepackage{csquotes}
 \usepackage[style=mla,autocite=footnote]{biblatex}
 \providecommand\biburldatelong{}
 \usepackage{multicol}
 \addbibresource{bibliography.bib}
-\defbibheading{bibliography}{\chapter*{Bibliography}} 
+\defbibheading{bibliography}{\chapter*{Bibliography}\addcontentsline{toc}{chapter}{Bibliography}\chaptermark{Bibliography}} 
 \bibliography{bibliography.bib}
 \usepackage[absolute,overlay]{textpos}
 \usepackage{wrapfig}
-\usepackage{xcolor}
 \usepackage{pagecolor}
-%\usepackage[tagged]{accessibility}
-\definecolor{philgreen}{RGB}{11,56,111}
-%\definecolor{philgreen}{RGB}{0,143,17}
-\definecolor{lyallpink}{RGB}{222,31,149}
-\colorlet{leadbeater}{philgreen}
-\colorlet{dkleadbeater}{philgreen!80!black}
-\colorlet{ltleadbeater}{philgreen!50}
-\colorlet{vltleadbeater}{philgreen!3}
-\DeclareUnicodeCharacter{FE01}{}
-%\DeclareUnicodeCharacter{ ''}{ ``}
+% Ignore a stray invisible character (first way: pdfLaTeX; second: LuaLaTeX)
+\ifdefined\DeclareUnicodeCharacter \DeclareUnicodeCharacter{FE01}{}\else \catcode"FE01=9 \fi
 \usepackage{afterpage}
 \usepackage{pdflscape}
-
-
+\usepackage{setspace}
+\newcounter{chapcount}
+\setcounter{chapcount}{5}
 \makeglossaries
 \setglossarystyle{altlist}
 \usetikzlibrary{fadings}
 \setlength{\columnsep}{4in}
-\newcommand\fadingtext[3][]{%
-  \begin{tikzfadingfrompicture}[name=fading letter]
-    \node[text=transparent!0,inner xsep=1pt,outer xsep=1pt,#1] {#3};
-  \end{tikzfadingfrompicture}%
-  \begin{tikzpicture}[baseline=(textnode.base)]
-    \node[inner sep=0pt,outer sep=0pt,#1](textnode){\phantom{#3}}; 
-    \shade[path fading=fading letter,#2,fit fading=false]
-    (textnode.south west) rectangle (textnode.north east);% 
-  \end{tikzpicture}% 
-}
 
 \usetikzlibrary{calc}
 
@@ -72,43 +57,12 @@
 \begin{document}
 %Cover Page
 \begin{textblock*}{5.625in}(0pt,0pt)%
-\noindent\includegraphics*[height=11in, width=8.5in]{images/coverart5.jpg}
+\noindent\includegraphics*[height=11in, width=8.5in, alt={Front cover of Who Should I Be? What Should I Do? An Introduction to Ethics, by Davis A. Smith}]{images/coverart5.jpg}
 \end{textblock*} 
 \
 \newpage
-% Cover Page
-%\thispagestyle{empty}
-%\pagecolor{philgreen}\afterpage{\nopagecolor}
-
-
-
-%\noindent \sffamily\fontsize{40pt}{0pt}\selectfont
-    %  \color{lyallpink}
 
 \vspace{2in}
-
-    %  \noindent\textbf{Who }\color{philgreen}\fontsize{25pt}{0pt}\textbf{SHOULD I}\color{lyallpink}\fontsize{40pt}{0pt}\textbf{ Be?}%\vspace{-0.75in}
-
-      %\noindent\hspace{1.39in}\fadingtext[scale=0.5]{top color=red,bottom color=black}{SHOULD I}%\fontsize{20pt}{0pt}\textbf{SHOULD I}
-	%\noindent\hspace{1.39in}\Atwo[\fontsize{25pt}{0pt}\textbf{SHOULD I}]{lyallpink}{black}
-   
-      %\color{black}
-    %\noindent  \fontsize{40pt}{0pt}\textbf{What}\color{philgreen}\fontsize{25pt}{0pt}\textbf{ SHOULD I }\color{black}\fontsize{40pt}{0pt}\textbf{Do?}%
-      %\color{white}
-      %\sffamily
-      %\fontsize{20pt}{22pt}\selectfont
- 
- %\vspace{1in}
- 
-     %\textbf{An Introduction to Ethics} 
-%\vfill
-%\begin{raggedleft}
-    %  \fontsize{11pt}{14pt}\selectfont
-      %\color{black}
-      %\textbf{By Davis A. Smith}
-   % \end{raggedleft}
-  %\hspace*{2cm}
-%\color{black} 
 \newpage
 \input{content}
 \end{document}
