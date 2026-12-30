@@ -24,8 +24,11 @@ stayed the same, except for descriptions added to the three diagrams in
    In MiKTeX, open MiKTeX Console and choose Updates. In TeX Live or MacTeX, run
    `tlmgr update --all`; an older year's edition must be replaced with the current
    one.
-4. Use either LuaLaTeX or pdfLaTeX. This book was tested with both. LuaLaTeX gives
-   fewer errors. Page numbers can differ by a page or two between them.
+4. Use LuaLaTeX. With accessibility on, pdfLaTeX runs out of memory on a book this
+   long (`TeX capacity exceeded`). It still works with `tagging=off` (Step 6).
+5. Keep LaTeX's own files out of the book's folder: for example, files starting with
+   `l3backend` or `pdfmanagement`, and `expl3.ltx`. LaTeX uses those copies instead of
+   its updated ones, which causes errors.
 
 ## Step 1: The main file
 
@@ -130,8 +133,8 @@ and its `\addcontentsline`:
 1. Delete the old `.aux`, `.toc`, `.bbl`, `.glsdefs` and `.gls` files. Old memoir
    ones can cause errors during the first build.
 2. Run, in this order: LuaLaTeX, Biber, LuaLaTeX, MakeGlossaries (or MakeIndex,
-   as you do now), LuaLaTeX, LuaLaTeX. For pdfLaTeX, use it in place of LuaLaTeX
-   each time. If you switch from one to the other, delete the old files again.
+   as you do now), LuaLaTeX, LuaLaTeX. If you switch between LuaLaTeX and
+   pdfLaTeX, delete the old files again.
 
 ## Step 6: Turn on accessibility
 
@@ -151,7 +154,7 @@ with this: the memoir version of this book gave 141 footnote errors.
 
 Tagging makes each run take up to a minute. While you are writing, change
 `tagging=on` to `tagging=off`. **Change it back for the final PDF**, and run
-LuaLaTeX (or pdfLaTeX) three times.
+LuaLaTeX three times.
 
 **Fonts in LuaLaTeX.** Do not load `\usepackage[T1]{fontenc}` when you use
 LuaLaTeX. It makes curly quotes, apostrophes and dashes disappear from the PDF
@@ -168,17 +171,16 @@ Set the title and author that screen readers announce, in `\hypersetup` in
 
 ## Step 7: Describe the pictures
 
-Screen readers read out a description of each picture. For pictures used in
-`\thoughtex`, the descriptions are together in `ethics-alttext.sty`, one line each:
+Screen readers read out a description of each picture. In `\thoughtex`, the
+description is the fourth and last part, after the picture's file name:
 
 ```latex
-\describeimage{thedip.jpg}{A person in a fur parka kneels on the ice
-  beside a hole, holding a baby.}
+\thoughtex{The Dip}{In some Inuit cultures, ...}{thedip.jpg}{A person in a
+  fur parka kneels on the ice beside a hole, holding a baby.}
 ```
 
-For a new picture, add a line. If one is missing, LaTeX gives the warning
-`No description for the picture`. For another book, make a new list with that
-book's file names, and copy the `\thoughtex` command from this book's `ethics.sty`.
+For another book, copy the `\thoughtex` command from this book's `ethics.sty`, and
+copy `ethics-alttext.sty` into the book's folder.
 
 Elsewhere, put the description with the picture or diagram:
 
@@ -199,9 +201,11 @@ level, not its size.
 - In front matter, use `\frontheading*{...}` from `ethics-layout.sty`. It looks
   like `\subsubsection*` but counts as a main heading.
 - Do not use `\paragraph` for a title inside a coloured box. Use bold text.
-- One skip is left in this book. In `mod8.tex`, "Is it morally permissible to have
-  an abortion?" is a `\subsection` directly under a chapter. Making it a
-  `\section` fixes it, and also makes it larger.
+- Three skips are left in this book. Each is a `\subsection` directly under a
+  chapter. Making it a `\section` fixes it, and also makes it larger:
+  "Choosing Between Virtues" (`mod7.tex`), "Is it morally permissible to have an
+  abortion?" (`mod8.tex`) and "Issue 1: The scope of the moral community"
+  (`mod9.tex`; Issues 2 and up should then match it).
 
 ## Step 9: Tables and links
 
@@ -222,10 +226,10 @@ level, not its size.
 - If you see `Undefined control sequence`, the command it names is probably from
   memoir. Look it up in the memoir manual, which often names the package it came
   from.
-- If the command it names is `\pdf_pagesize_gset:nn`, part of LaTeX is probably
-  older than the rest. Update everything, delete the `.aux` and `.toc` files, and
-  build again. In MiKTeX, if it offers both user and administrator mode, update in
-  both, then choose Tasks > Refresh file name database.
+- If the command it names is `\pdf_pagesize_gset:nn`, there is an old LaTeX system
+  file in the book's folder, such as `l3backend-luatex.def`. Move those files out
+  (see "Before you start"), delete the `.aux` and `.toc` files, and build again. If
+  that does not help, update LaTeX.
 
 ## Step 11: Test the accessibility with veraPDF
 
@@ -259,12 +263,10 @@ your computer, and the PDF is not uploaded anywhere.
 | Tagged content is present inside content marked as Artifact | Text inside a drawing or box. Check that `ethics-alttext.sty` is loaded. |
 | Glyph width is not consistent | Check that the `\pdfspacefont` line is there (Step 6). |
 | An embedded file does not comply | Use `a-3a`, not `a-2a` (Step 6). |
-| Hundreds of errors at once | Run LuaLaTeX (or pdfLaTeX) again. The tags were not up to date. |
+| Hundreds of errors at once | Run LuaLaTeX again. The tags were not up to date. |
 
-**Result for this book.** The PDF passes PDF/A-3a. For PDF/UA-1, one problem is
-left: the skipped heading in `mod8.tex` (Step 8). The result is the same with
-LuaLaTeX and pdfLaTeX. With that heading changed to
-`\section`, a test copy built with pdfLaTeX passed both.
+**Result for this book.** Built with LuaLaTeX, the PDF passes PDF/A-3a. For PDF/UA-1,
+one kind of problem is left: the three skipped headings in Step 8.
 
 **What it cannot test.** A program cannot tell whether a picture description is
 right, or whether the book makes sense when read aloud. Read the descriptions
