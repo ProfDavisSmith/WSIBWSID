@@ -51,7 +51,7 @@ Outside of his OER textbooks, his current projects relate to the plausibility of
 You can download PDFs of the **most current version under development** here:
 
 - [`IntroToEthics.pdf`](https://github.com/ProfDavisSmith/WSIBWSID/blob/main/IntroToEthics.pdf)
-  This is the default, basic version of the Winter 2026 edition. Thanks to converting to the book class, the textbook is accessible by default. 
+  This is the default, basic version of the Winter 2027 edition. Thanks to converting to the book class, the textbook is accessible by default. 
   - ['IntroToEthicsaccess2.pdf'](https://github.com/ProfDavisSmith/WSIBWSID/blob/main/IntroToEthicsaccess2.pdf)
    This is the accessible version for e-readers of the 2024 edition.
   - ['IntroToEthicsaccess.pdf'](https://github.com/ProfDavisSmith/WSIBWSID/blob/main/IntroToEthicsaccess.pdf)
